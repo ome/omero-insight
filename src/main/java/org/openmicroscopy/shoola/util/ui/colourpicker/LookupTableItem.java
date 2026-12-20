@@ -82,15 +82,17 @@ public class LookupTableItem implements Comparable<LookupTableItem> {
         filename = filename.replace(".lut", "");
         String[] parts = filename.replace(".lut", "").split("_");
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < parts.length; i++) {
-            String part = parts[i];
+        for (String part : parts) {
+            if (part.isEmpty()) {
+                continue;
+            }
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
             sb.append(part.substring(0, 1).toUpperCase());
             if (part.length() > 1) {
                 sb.append(part.substring(1));
             }
-
-            if (i < parts.length - 1)
-                sb.append(' ');
         }
 
         return sb.toString();
